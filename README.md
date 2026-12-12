@@ -1,3 +1,2 @@
 # FRIDAY Desktop
-
-Windows masaustu yapay zeka asistani. Windows EXE, GitHub Actions ile derlenir.
+Windows masaüstü yapay zekâ asistanı. GitHub Actions ile Windows EXE derlemesi.
