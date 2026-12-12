@@ -1,56 +1,236 @@
 <!doctype html>
-<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FRIDAY AI</title>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FRIDAY • AI Assistant</title>
 <style>
-:root{--gold:#ffb21a;--gold2:#ffe19a;--line:#76500c;--muted:#a89570;--green:#85e64b}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 42%,#281800,#080704 52%,#020202);color:#f7e8c2;font:14px "Segoe UI",Arial,sans-serif;min-height:100vh}
-.app{padding:12px;min-height:100vh}.frame{border:1px solid #9b6a15;box-shadow:inset 0 0 32px #ffae1016,0 0 25px #ffae1012;padding:8px;min-height:calc(100vh - 24px);position:relative}
-.top{height:65px;display:flex;align-items:center;gap:20px;border:1px solid #5e410e;padding:0 18px;background:#080704e8}.brand{font-size:31px;font-weight:900;letter-spacing:6px;color:var(--gold);text-shadow:0 0 18px #ff9d00}.sub{font-size:9px;letter-spacing:2px;color:#c4ad7b}.top span{font-size:11px;letter-spacing:1px;color:#d4c39c}.spacer{flex:1}.time{font-size:20px!important;color:var(--gold2)!important}
-.grid{display:grid;grid-template-columns:265px minmax(420px,1fr) 275px;gap:12px;margin-top:12px;min-height:calc(100vh - 115px)}.side{display:flex;flex-direction:column;gap:10px}.panel{border:1px solid #946511;border-radius:12px;background:linear-gradient(145deg,#171005f2,#050504f7);padding:13px;box-shadow:0 0 16px #ffae1018;overflow:hidden}.title{font-size:12px;letter-spacing:2px;color:var(--gold2);font-weight:800;margin-bottom:12px}.muted{color:var(--muted);font-size:11px}.clockbox{display:flex;align-items:center;gap:12px;min-height:137px}.ring{width:112px;height:112px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#080704 56%,transparent 59%),conic-gradient(var(--gold) 0 78%,#574018 78%);box-shadow:0 0 22px #ffae1028}.clock{font-size:28px;font-weight:800}.sec{text-align:center;color:var(--gold)}.date{line-height:1.8;color:#dac28e;font-size:11px}
-.gaugeRow{display:grid;grid-template-columns:74px 1fr;align-items:center;gap:10px}.gauge{width:70px;height:70px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--gold) 0 37%,#443013 37%)}.gauge b{background:#080704;border-radius:50%;width:54px;height:54px;display:grid;place-items:center}.meter{display:grid;grid-template-columns:35px 1fr 30px;gap:8px;font-size:11px;margin:9px 0}.bar{height:5px;background:#31220d}.bar i{display:block;height:5px;background:linear-gradient(90deg,#ff8900,#ffe59b);width:30%}
-.buttons{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.btn{border:1px solid #8d6417;border-radius:7px;background:#140e04;color:#ffe0a0;padding:8px 6px;cursor:pointer;font-size:11px}.btn:hover{background:#4b3008}.btn.primary{grid-column:1/-1;background:#875000;font-weight:bold}
-textarea{width:100%;min-height:65px;background:#050403;color:#fff0cd;border:1px solid #49340e;border-radius:6px;padding:8px;resize:vertical}
-.center{position:relative;min-width:0;display:flex;flex-direction:column;overflow:hidden;border:1px solid #5b3d0b;background:radial-gradient(ellipse at 50% 44%,#ff9d0019,transparent 56%)}
-.orbits{position:absolute;inset:0 0 140px;display:grid;place-items:center;overflow:hidden;background-image:radial-gradient(#f8a60030 .8px,transparent .8px);background-size:20px 20px}
-.orbit{position:absolute;border:1px solid #ffb31e70;border-radius:50%;transform:rotate(-17deg);box-shadow:0 0 15px #ff9b001f}.o1{width:45%;height:27%;animation:spin 24s linear infinite}.o2{width:66%;height:43%;border-style:dashed;animation:spin 37s linear infinite reverse}.o3{width:86%;height:59%;border-color:#ffb21a50;animation:spin 55s linear infinite}.o4{width:98%;height:75%;border-color:#ffb21a2b}.sun{width:86px;height:86px;border-radius:50%;background:radial-gradient(circle,#fff 0 11%,#fff2b0 15%,#ffbd30 37%,#ff9400 55%,transparent 72%);box-shadow:0 0 35px #ffa500,0 0 100px #ff9d0066;z-index:2;animation:pulse 3s ease-in-out infinite}
-.planet{position:absolute;width:15px;height:15px;border-radius:50%;background:#ffd15f;box-shadow:0 0 16px #ffae00}.p1{top:22%;left:28%}.p2{top:36%;right:24%}.p3{bottom:28%;left:35%}.p4{bottom:38%;right:38%}
-@keyframes spin{to{transform:rotate(343deg)}}@keyframes pulse{50%{transform:scale(1.12);filter:brightness(1.25)}}
-.chatArea{margin-top:auto;z-index:3;padding:14px 18px;background:linear-gradient(transparent,#050403 28%)}.greeting{text-align:center;font-size:21px;color:var(--gold2);margin:0 0 12px}.messages{max-height:170px;overflow:auto;display:flex;flex-direction:column;gap:8px;margin-bottom:10px}.bubble{padding:9px 12px;border:1px solid #79530f;border-radius:10px;background:#0b0803;font-size:13px;line-height:1.45;white-space:pre-wrap}.bubble.user{align-self:flex-end;border-color:#a56b08}.who{display:block;font-size:9px;letter-spacing:2px;color:var(--gold);margin-bottom:4px}
-.quick{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:8px 0}.inputrow{display:flex;gap:8px;border:1px solid var(--gold);border-radius:30px;padding:8px 12px;background:#050403;box-shadow:0 0 18px #ffae1020}.inputrow input{flex:1;min-width:0;background:transparent;color:#fff0cf;border:0;outline:none;font-size:14px}.send{background:transparent;border:0;color:var(--gold);font-size:21px;cursor:pointer}
-.smallstat{font-size:11px;color:#d7c69d;line-height:1.8}.weather{font-size:27px;color:#ffe3a0}.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center;font-size:11px}.calendar span{padding:4px 0}.today{border:1px solid var(--gold);border-radius:5px;color:#fff}.module{display:flex;justify-content:space-between;font-size:11px;margin:8px 0;color:#d7c69d}.ok{color:var(--green)}.toast{position:fixed;bottom:18px;right:18px;max-width:360px;padding:12px 16px;background:#211500;border:1px solid var(--gold);border-radius:9px;display:none;z-index:9}
-@media(max-width:1050px){.grid{grid-template-columns:220px minmax(350px,1fr)}.right{display:none}}@media(max-width:720px){.grid{grid-template-columns:1fr}.left{display:grid;grid-template-columns:1fr 1fr}.center{min-height:700px}.top span{display:none}.brand{font-size:22px}}
-</style></head><body><div class="app"><div class="frame">
-<header class="top"><div><div class="brand">FRIDAY</div><div class="sub">AI ASSISTANT • DESKTOP</div></div><span>🟡 DİNLİYOR</span><span>🎙 MİKROFON AÇIK</span><span>▣ KAMERA KAPALI</span><span>▰ GROQ AI</span><span class="spacer"></span><span class="time" id="topTime">--:--</span></header>
-<main class="grid">
-<aside class="side">
-<section class="panel clockbox"><div class="ring"><div><div class="clock" id="clock">--:--</div><div class="sec" id="seconds">--</div></div></div><div class="date" id="dateText">TARİH</div></section>
-<section class="panel"><div class="title">▥ SİSTEM DURUMU</div><div class="gaugeRow"><div class="gauge"><b id="cpu">--%</b></div><div><div class="meter">RAM <div class="bar"><i id="ramBar"></i></div><span id="ram">--%</span></div><div class="meter">DISK <div class="bar"><i id="diskBar"></i></div><span id="disk">--%</span></div><div class="smallstat" id="pcName">PC bekleniyor</div></div></div></section>
-<section class="panel"><div class="title">◷ ZAMANLAYICI</div><div class="clock" style="text-align:center;margin-bottom:12px" id="timer">00:00:00</div><div class="buttons"><button class="btn" data-min="1">1 DK</button><button class="btn" data-min="5">5 DK</button><button class="btn" data-min="10">10 DK</button><button class="btn" data-min="15">15 DK</button><button class="btn" data-min="30">30 DK</button><button class="btn" data-min="60">1 SA</button><button class="btn primary" id="timerStart">▶ BAŞLAT</button></div></section>
-<section class="panel"><div class="title">▤ NOTLAR</div><textarea id="notes" placeholder="Not eklemek için buraya yaz..."></textarea><div class="muted" id="noteStatus">Bu cihazda saklanır.</div></section>
-<section class="panel"><div class="title">⌘ PC KONTROL</div><div class="buttons"><button class="btn" data-action="calculator">Hesap Makinesi</button><button class="btn" data-action="notepad">Not Defteri</button><button class="btn" data-action="lock">Ekranı Kilitle</button><button class="btn" data-action="restart">Yeniden Başlat</button><button class="btn" data-action="shutdown">PC'yi Kapat</button></div></section>
+:root{--gold:#ffb21a;--gold2:#ffe6a0;--amber:#ff8500;--line:#81580f;--muted:#a9956e;--panel:#090804;--green:#83e34c;--red:#ff5050}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden}
+body{background:#030302;color:#f9e8c2;font-family:"Segoe UI",Arial,sans-serif;font-size:13px}
+.app{height:100vh;padding:10px;background:radial-gradient(ellipse at 50% 43%,#1b1102 0,#080704 45%,#020202 78%)}
+.frame{height:100%;border:1px solid #a97415;box-shadow:inset 0 0 28px #ffae1018,0 0 24px #ffae1020;padding:7px;position:relative;overflow:hidden;background:linear-gradient(145deg,#0a0804eF,#030302f7)}
+.frame:before,.frame:after{content:"";position:absolute;width:110px;height:26px;top:-1px;border-top:2px solid #ffc14b;pointer-events:none}
+.frame:before{left:0;border-left:2px solid #ffc14b}.frame:after{right:0;border-right:2px solid #ffc14b}
+.top{height:62px;display:flex;align-items:center;gap:9px;padding:0 14px;border:1px solid #69470f;background:linear-gradient(90deg,#0b0905,#050403 50%,#0b0803);box-shadow:0 0 14px #ffae1010;position:relative;z-index:4}
+.brandbox{width:230px;min-width:190px}.brand{font-size:31px;line-height:30px;font-weight:900;letter-spacing:5px;color:var(--gold);text-shadow:0 0 15px #ff9900}.version{font-size:8px;letter-spacing:2.3px;color:#bda676;margin-left:3px}
+.topitem{height:42px;padding:0 11px;display:flex;align-items:center;gap:8px;border-left:1px solid #54380b;border-right:1px solid #54380b;color:#d9c697;font-size:10px;letter-spacing:1.1px;white-space:nowrap}.topitem strong{color:var(--gold);font-weight:600}.dot{width:7px;height:7px;border-radius:50%;background:#ffc345;box-shadow:0 0 10px #ffad00;display:inline-block}.wave{display:flex;align-items:center;gap:3px;height:26px}.wave i{display:block;width:2px;height:var(--h);background:var(--gold);box-shadow:0 0 8px #ffae00;animation:wave 1s ease-in-out infinite alternate}.wave i:nth-child(2n){animation-delay:.2s}.wave i:nth-child(3n){animation-delay:.4s}@keyframes wave{to{transform:scaleY(.38);opacity:.6}}
+.topspacer{flex:1}.timehead{text-align:right;min-width:92px;color:var(--gold2);font-size:20px;font-weight:600}.datehead{display:block;color:#b8a47d;font-size:9px;margin-top:2px;letter-spacing:1px}
+.dashboard{height:calc(100% - 73px);display:grid;grid-template-columns:minmax(285px,21.5vw) minmax(460px,1fr) minmax(290px,21.5vw);gap:10px;margin-top:9px;min-height:0}
+.side{display:flex;flex-direction:column;gap:9px;overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;scrollbar-color:#76500d #090704;padding-right:2px}
+.panel{position:relative;border:1px solid #895f16;border-radius:11px;background:linear-gradient(145deg,rgba(20,14,5,.96),rgba(5,5,4,.98) 72%);box-shadow:inset 0 0 20px #ffb21a0a,0 0 12px #ffac1212;padding:11px 13px;overflow:hidden;flex-shrink:0}
+.panel:before{content:"";position:absolute;left:10px;top:0;width:54px;height:1px;background:#ffce62;box-shadow:0 0 8px #ffa500}
+.ptitle{font-size:11px;letter-spacing:2px;color:var(--gold2);font-weight:800;margin:0 0 10px;text-transform:uppercase;display:flex;align-items:center;gap:7px}
+.picon{font-size:15px;color:var(--gold)}
+.clockpanel{height:135px;display:flex;align-items:center;gap:14px}
+.clockring{height:112px;width:112px;min-width:112px;border-radius:50%;display:grid;place-items:center;position:relative;background:conic-gradient(from -90deg,var(--gold) 0 78%,#4b350f 78% 100%);box-shadow:0 0 20px #ffae1025}
+.clockring:before{content:"";position:absolute;inset:9px;border-radius:50%;background:radial-gradient(circle,#0b0803,#030302 70%);border:1px solid #795212}
+.clockring:after{content:"";position:absolute;inset:-7px;border-radius:50%;border:1px dashed #9a6b1d77}
+.clockinner{z-index:1;text-align:center}.clocknum{font-size:26px;font-weight:800;color:#fff2d0;letter-spacing:-1px}.clocksec{color:var(--gold);font-size:12px;margin-top:1px}
+.clockmeta{line-height:1.8;color:#e1cc9b;font-size:10px}
+.sysmini{height:135px;display:flex;align-items:center;gap:12px}
+.statusorb{width:92px;height:92px;min-width:92px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--gold) 0 37%,#37260c 37% 100%);box-shadow:0 0 15px #ffae1018}
+.statusorb:before{content:"";grid-area:1/1;width:72px;height:72px;border-radius:50%;background:#080704;border:1px solid #60420e}
+.statusvalue{z-index:1;grid-area:1/1;text-align:center;font-size:21px;font-weight:800}.statusvalue small{display:block;font-size:9px;color:#c5aa74;font-weight:500}
+.statlines{flex:1;min-width:0}.statline{display:grid;grid-template-columns:32px minmax(40px,1fr) 31px;align-items:center;gap:6px;margin:9px 0;font-size:10px;color:#e9d5a8}.meter{height:5px;background:#33250d;overflow:hidden}.meter b{display:block;height:100%;background:linear-gradient(90deg,#ff8c00,#ffdf7c);box-shadow:0 0 8px #ffad00;width:40%}
+.host{font-size:9px;color:#b5a17b;margin-top:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.timerpanel{min-height:174px}.timerdisplay{text-align:center;font-size:27px;font-weight:800;color:#ffe3a0;letter-spacing:1px;margin:4px 0 12px;text-shadow:0 0 12px #ffb21a36}
+.btn{border:1px solid #886017;border-radius:7px;background:linear-gradient(180deg,#171004,#080704);color:#f8dda1;padding:8px 7px;cursor:pointer;font:600 10px "Segoe UI",Arial;letter-spacing:.4px;transition:.15s;white-space:nowrap}
+.btn:hover{border-color:#ffc34b;background:linear-gradient(180deg,#4b2c05,#170e03);box-shadow:0 0 12px #ffae1030;color:#fff0ca}.btn:active{transform:translateY(1px)}
+.timergrid{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}.btnwide{grid-column:1/-1;background:linear-gradient(90deg,#754000,#b56a00,#754000);border-color:#dc921b;color:#fff0bd;font-weight:800}
+.notepanel{min-height:116px}.notearea{width:100%;height:61px;resize:none;border:1px solid #553b12;border-radius:6px;background:#050403;color:#efddb7;padding:8px;font:11px Consolas,monospace;outline:none}.notearea:focus{border-color:#bd8320}.hint{font-size:9px;color:#8f7b57;margin-top:4px}
+.remote{min-height:180px}.remotegrid{display:grid;grid-template-columns:1fr 1fr;gap:6px}.remoteitem{display:flex;align-items:center;gap:7px;justify-content:space-between;font-size:10px;color:#dfcea9}.remoteitem button{flex:1}.remoteitem.full{grid-column:1/-1}.tinybtn{padding:7px 8px;text-align:left}.danger{border-color:#86451b;color:#ffbf83}
+.center{min-width:0;min-height:0;position:relative;border:1px solid #704b0f;background:radial-gradient(ellipse at 50% 42%,#4a2b051f,#080704 66%);overflow:hidden;display:flex;flex-direction:column;box-shadow:inset 0 0 45px #ff9b0010}
+.center:before{content:"";position:absolute;inset:0;background-image:radial-gradient(#ffbd4a75 .7px,transparent .9px),radial-gradient(#fff4d133 .5px,transparent .8px);background-size:38px 38px,71px 71px;background-position:0 0,13px 19px;opacity:.24;pointer-events:none}
+.scene{position:absolute;inset:0 0 180px;display:grid;place-items:center;overflow:hidden}
+.scene svg{width:100%;height:100%;position:absolute;inset:0}
+.scene:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 52%,transparent 33%,#03030265 80%);pointer-events:none}
+.readytoast{position:absolute;top:12px;left:50%;transform:translateX(-50%);z-index:2;width:min(430px,70%);border:1px solid #a87419;border-radius:12px;background:linear-gradient(90deg,#130e04ee,#090704f2);padding:9px 16px;display:flex;align-items:center;gap:11px;box-shadow:0 0 25px #ffae1022}
+.check{width:29px;height:29px;border-radius:50%;background:#8bde25;color:#132000;display:grid;place-items:center;font-weight:900;font-size:18px;box-shadow:0 0 14px #86eb31}
+.toastmain{font-size:12px;font-weight:800;color:#ffe1a0}.toastsub{font-size:10px;color:#d4c49d;margin-top:3px}
+.scenefoot{position:absolute;bottom:4px;left:0;right:0;height:85px;background:linear-gradient(transparent,#050403db 55%,#050403);z-index:1}
+.city{position:absolute;right:2%;bottom:65px;width:30%;height:105px;opacity:.5;background:linear-gradient(0deg,#9bc0cd77 0 2px,transparent 2px),repeating-linear-gradient(90deg,transparent 0 6px,#7da1ac44 6px 8px,transparent 8px 13px);clip-path:polygon(0 100%,0 75%,6% 75%,6% 57%,10% 57%,10% 83%,15% 83%,15% 30%,19% 30%,19% 63%,23% 63%,23% 15%,27% 15%,27% 71%,32% 71%,32% 43%,37% 43%,37% 76%,43% 76%,43% 25%,47% 25%,47% 60%,52% 60%,52% 10%,57% 10%,57% 80%,63% 80%,63% 53%,68% 53%,68% 100%)}
+.chatdock{position:relative;z-index:3;margin-top:auto;padding:0 16px 13px;background:linear-gradient(transparent,#050403ee 18%)}
+.greeting{margin:0 auto 12px;text-align:center;font-size:22px;font-weight:600;color:#ffe4a5;text-shadow:0 0 14px #ffb21a26}
+.quickactions{display:flex;justify-content:center;gap:7px;flex-wrap:wrap;margin-bottom:10px}.quickactions .btn{padding:9px 11px;font-size:10px}
+.messages{display:flex;flex-direction:column;gap:7px;max-height:150px;overflow:auto;margin:0 0 9px;padding:0 2px}
+.bubble{max-width:86%;align-self:flex-start;border:1px solid #785212;border-radius:9px;background:#0c0904ed;padding:8px 11px;color:#f3e3bd;white-space:pre-wrap;line-height:1.4;font-size:11px}
+.bubble.user{align-self:flex-end;border-color:#a26a12;background:#171004}
+.who{display:block;color:var(--gold);font-size:8px;letter-spacing:2px;font-weight:800;margin-bottom:3px}
+.voicebar{height:52px;display:flex;align-items:center;gap:11px;border:1px solid #e6a329;border-radius:28px;padding:0 16px;background:linear-gradient(90deg,#080704,#100b03,#050403);box-shadow:0 0 15px #ffb21a27,inset 0 0 12px #ffae100c}
+.voicebtn{border:0;background:none;color:var(--gold);font-size:19px;cursor:pointer}.voicebar input{flex:1;min-width:0;background:transparent;border:0;outline:none;color:#fff0ce;font-size:13px}.sendbtn{border:0;background:transparent;color:var(--gold);font-size:22px;cursor:pointer}
+.connection{text-align:center;color:#8e7b56;font-size:9px;margin-top:6px}
+.right .panel{padding:11px 13px}
+.weatherpanel{height:138px}.weatherrow{display:flex;align-items:center;gap:13px}.weathericon{font-size:34px;filter:drop-shadow(0 0 9px #ffc246)}.temp{font-size:31px;color:#ffe6aa;font-weight:700}.weatherdesc{font-size:10px;color:#d0bf98}.weatherloc{font-size:10px;color:#b39d70;margin-top:7px}
+.calendarpanel{height:204px}.monthrow{display:flex;justify-content:space-between;align-items:center;color:#f5dca2;font-weight:600;margin:2px 2px 10px}.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;font-size:10px}.calendar span{padding:4px 0;color:#e2d0a7}.calendar .dow{color:#ae9869;font-size:9px}.calendar .today{border:1px solid var(--gold);border-radius:5px;color:#fff4d0;box-shadow:0 0 9px #ffad002c}
+.notify{height:74px}.notifytext{font-size:10px;color:#c7b58d}.mapcard{height:136px}.mapgraphic{height:81px;margin-top:7px;border:1px solid #60420d;border-radius:5px;position:relative;overflow:hidden;background:linear-gradient(32deg,transparent 45%,#d28b1b55 46% 47%,transparent 48%),linear-gradient(-18deg,transparent 37%,#d28b1b55 38% 39%,transparent 40%),linear-gradient(90deg,transparent 48%,#d28b1b55 49% 50%,transparent 51%),repeating-linear-gradient(0deg,#d28b1b11 0 1px,transparent 1px 12px),repeating-linear-gradient(90deg,#d28b1b11 0 1px,transparent 1px 14px),#100c05}
+.mapgraphic:before,.mapgraphic:after{content:"";position:absolute;width:140%;height:1px;background:#d58d1c75;left:-15%;top:55%;transform:rotate(17deg);box-shadow:0 0 5px #e5a11a}.mapgraphic:after{transform:rotate(-26deg);top:38%}
+.mappin{position:absolute;left:53%;top:43%;width:12px;height:12px;border-radius:50%;background:#ffc83c;border:3px solid #4c3004;box-shadow:0 0 14px #ffc83c}
+.maplabel{position:absolute;left:57%;top:40%;font-size:10px;color:#ffe6a4;text-shadow:0 1px 3px #000}
+.modules{min-height:135px}.module{display:flex;justify-content:space-between;align-items:center;margin:7px 0;font-size:10px;color:#cdb98d}.module b{color:var(--green);font-size:9px;letter-spacing:.5px}.module b.wait{color:#d7a74b}
+.toast{position:fixed;bottom:18px;right:18px;z-index:15;max-width:360px;padding:12px 16px;background:#211500;border:1px solid var(--gold);border-radius:9px;display:none;color:#ffe8b8;box-shadow:0 0 18px #ff9d0030}
+@media(max-width:1200px){.dashboard{grid-template-columns:250px minmax(420px,1fr) 255px}.brandbox{width:190px}.topitem{font-size:9px;padding:0 7px}}
+@media(max-height:820px){.dashboard{height:calc(100% - 73px)}.panel{padding:8px 10px}.clockpanel{height:115px}.clockring{width:94px;height:94px;min-width:94px}.clocknum{font-size:23px}.sysmini{height:115px}.statusorb{width:78px;height:78px;min-width:78px}.statusorb:before{width:62px;height:62px}.timerpanel{min-height:155px}.timerdisplay{font-size:23px;margin:0 0 8px}.remote{min-height:160px}.weatherpanel{height:122px}.calendarpanel{height:190px}.mapcard{height:123px}.mapgraphic{height:68px}.scene{bottom:160px}.chatdock{padding-bottom:8px}.greeting{font-size:19px;margin-bottom:8px}.voicebar{height:45px}}
+@media(max-width:950px){.dashboard{grid-template-columns:235px minmax(360px,1fr)}.right{display:none}.topitem:nth-of-type(n+4){display:none}}
+</style>
+</head>
+<body>
+<div class="app"><div class="frame">
+<header class="top">
+  <div class="brandbox"><div class="brand">FRIDAY</div><div class="version">AI ASSISTANT V4.0</div></div>
+  <div class="topitem"><span class="dot"></span><strong>DİNLİYOR</strong><span class="wave"><i style="--h:9px"></i><i style="--h:20px"></i><i style="--h:13px"></i><i style="--h:26px"></i><i style="--h:15px"></i><i style="--h:21px"></i><i style="--h:8px"></i></span></div>
+  <div class="topitem">🎙 MİKROFON AÇIK</div><div class="topitem">▧ KAMERA KAPALI</div><div class="topitem">☎ TELEFON HAZIR</div><div class="topitem">⬡ AI MODELLERİ</div><div class="topitem"><span class="picon">⚙</span> AYARLAR</div>
+  <div class="topspacer"></div><div class="timehead" id="topTime">--:--<span class="datehead" id="topDate"></span></div>
+</header>
+<main class="dashboard">
+<aside class="side left">
+  <section class="panel clockpanel">
+    <div class="clockring"><div class="clockinner"><div class="clocknum" id="clock">--:--</div><div class="clocksec" id="seconds">--</div></div></div>
+    <div class="clockmeta"><b id="dateText">TARİH</b><br><span style="color:#9e8961">ZAMAN SENKRONİZE ✓</span></div>
+  </section>
+  <section class="panel">
+    <h3 class="ptitle"><span class="picon">▥</span> SİSTEM DURUMU</h3>
+    <div class="sysmini"><div class="statusorb"><div class="statusvalue" id="cpu">--%<small>CPU</small></div></div>
+      <div class="statlines"><div class="statline">RAM<div class="meter"><b id="ramBar"></b></div><span id="ram">--%</span></div>
+      <div class="statline">DİSK<div class="meter"><b id="diskBar"></b></div><span id="disk">--%</span></div><div class="host" id="pcName">PC bağlantısı bekleniyor</div></div></div>
+  </section>
+  <section class="panel timerpanel">
+    <h3 class="ptitle"><span class="picon">◴</span> ZAMANLAYICI</h3><div class="timerdisplay" id="timer">00:00:00</div>
+    <div class="timergrid"><button class="btn" data-min="1">1 DK</button><button class="btn" data-min="5">5 DK</button><button class="btn" data-min="10">10 DK</button><button class="btn" data-min="15">15 DK</button><button class="btn" data-min="30">30 DK</button><button class="btn" data-min="60">1 SA</button><button class="btn btnwide" id="timerStart">▶ BAŞLAT</button></div>
+  </section>
+  <section class="panel notepanel">
+    <h3 class="ptitle"><span class="picon">▤</span> NOTLAR</h3><textarea class="notearea" id="notes" placeholder="Not eklemek için buraya yazın..."></textarea><div class="hint" id="noteStatus">Bu cihazda saklanır.</div>
+  </section>
+  <section class="panel remote">
+    <h3 class="ptitle"><span class="picon">⌘</span> UZAKTAN KONTROL</h3>
+    <div class="remotegrid">
+      <button class="btn tinybtn" data-action="sleep" data-confirm="true">◉ PC Uyku Modu</button>
+      <button class="btn tinybtn danger" data-action="shutdown" data-confirm="true">⏻ PC Kapat</button>
+      <button class="btn tinybtn" data-action="restart" data-confirm="true">↻ Yeniden Başlat</button>
+      <button class="btn tinybtn" data-action="lock">▣ Ekranı Kilitle</button>
+      <button class="btn tinybtn" data-action="sound">🔊 Ses Kontrolü</button>
+      <button class="btn tinybtn" data-action="settings">⚙ PC Ayarları</button>
+      <button class="btn tinybtn" data-action="calculator">▦ Hesap Makinesi</button>
+      <button class="btn tinybtn" data-action="notepad">▤ Not Defteri</button>
+    </div>
+  </section>
 </aside>
-<section class="center"><div class="orbits"><div class="orbit o4"></div><div class="orbit o3"></div><div class="orbit o2"></div><div class="orbit o1"></div><div class="sun"></div><i class="planet p1"></i><i class="planet p2"></i><i class="planet p3"></i><i class="planet p4"></i></div>
-<div class="chatArea"><div class="messages" id="messages"></div><div class="greeting" id="greeting">Merhaba, ben Friday — komut bekliyorum.</div><div class="quick"><button class="btn" data-prompt="Matematik ödevimde yardımcı ol ve çözüm adımlarını açıkla.">🎓 Ödev Yap</button><button class="btn" data-prompt="Bu konu hakkında araştırma planı oluştur.">⌕ Araştır</button><button class="btn" data-prompt="Bana bugün için verimli bir çalışma planı hazırla.">▦ Plan Yap</button><button class="btn" id="speakBtn">🔊 Son yanıtı oku</button></div><div class="inputrow"><button class="send" id="micBtn" title="Sesle yaz">🎙</button><input id="chatInput" placeholder="Bir komut yazın veya sesli söyleyin..."><button class="send" id="sendBtn">➤</button></div><div class="muted" style="text-align:center;margin-top:8px" id="statusLine">Groq bağlantısı kontrol ediliyor • Yerel masaüstü modu</div></div></section>
-<aside class="side">
-<section class="panel"><div class="title">☼ HAVA DURUMU</div><div class="weather">Hava servisi bağlı değil</div><div class="muted">Gerçek hava bilgisi için servis entegrasyonu gerekir.</div></section>
-<section class="panel"><div class="title">▦ TAKVİM</div><div class="smallstat" id="month"></div><div class="calendar" id="calendar"></div></section>
-<section class="panel"><div class="title">♧ BİLDİRİMLER</div><div class="smallstat" id="notification">Henüz bildirim yok.</div></section>
-<section class="panel"><div class="title">◈ AI MODÜLLERİ</div><div class="module"><span>Groq API</span><b id="groqState">Kontrol</b></div><div class="module"><span>Ödev yardımı</span><b class="ok">HAZIR</b></div><div class="module"><span>PC kontrolleri</span><b id="pcState">Kontrol</b></div><div class="module"><span>Sesli komut</span><b>WebView2</b></div><div class="muted" id="model">Model: —</div></section>
-</aside></main></div></div><div class="toast" id="toast"></div>
+<section class="center">
+  <div class="scene">
+    <div class="readytoast"><div class="check">✓</div><div><div class="toastmain" id="taskTitle">Sistem Hazır!</div><div class="toastsub" id="taskSub">FRIDAY çevrimiçi • Groq bağlantısı kontrol ediliyor</div></div></div>
+    <svg viewBox="0 0 1000 720" preserveAspectRatio="xMidYMid meet" aria-label="FRIDAY holografik güneş sistemi">
+      <defs>
+        <radialGradient id="sunCore"><stop offset="0" stop-color="#fff"/><stop offset=".12" stop-color="#fff8cc"/><stop offset=".28" stop-color="#ffd65c"/><stop offset=".55" stop-color="#ff9d12"/><stop offset="1" stop-color="#ff8a0000"/></radialGradient>
+        <radialGradient id="planetA"><stop offset="0" stop-color="#fff2c2"/><stop offset=".25" stop-color="#bf8740"/><stop offset=".65" stop-color="#362312"/><stop offset="1" stop-color="#070605"/></radialGradient>
+        <radialGradient id="planetB"><stop offset="0" stop-color="#ffe1a0"/><stop offset=".3" stop-color="#977046"/><stop offset=".68" stop-color="#29221c"/><stop offset="1" stop-color="#050505"/></radialGradient>
+        <radialGradient id="glow"><stop offset="0" stop-color="#ffc13d" stop-opacity=".35"/><stop offset=".45" stop-color="#ff9b00" stop-opacity=".1"/><stop offset="1" stop-color="#ff9b00" stop-opacity="0"/></radialGradient>
+        <linearGradient id="beam" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ffb323" stop-opacity="0"/><stop offset="1" stop-color="#ffb323" stop-opacity=".2"/></linearGradient>
+        <filter id="blurGlow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="10"/></filter>
+        <filter id="softGlow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="3"/></filter>
+        <pattern id="stars" width="47" height="43" patternUnits="userSpaceOnUse"><circle cx="5" cy="8" r=".8" fill="#ffe1a0" opacity=".7"/><circle cx="30" cy="26" r=".55" fill="#fff" opacity=".6"/><circle cx="41" cy="5" r=".6" fill="#ffbd42" opacity=".6"/></pattern>
+      </defs>
+      <rect width="1000" height="720" fill="url(#stars)" opacity=".55"/>
+      <ellipse cx="500" cy="360" rx="445" ry="286" fill="url(#glow)"/>
+      <g stroke="#d9901c" fill="none" opacity=".24"><path d="M500 42V634M75 358H925"/><ellipse cx="500" cy="355" rx="470" ry="300"/><ellipse cx="500" cy="355" rx="390" ry="250"/></g>
+      <path d="M500 400 L360 704 L640 704 Z" fill="url(#beam)" opacity=".28"/>
+      <g fill="none" stroke-linecap="round">
+        <ellipse cx="500" cy="354" rx="390" ry="225" stroke="#a66b16" stroke-width="1.2" opacity=".46" transform="rotate(-13 500 354)"/>
+        <ellipse cx="500" cy="354" rx="340" ry="180" stroke="#ffbd48" stroke-width="1" stroke-dasharray="2 8" opacity=".55" transform="rotate(-13 500 354)"/>
+        <ellipse cx="500" cy="354" rx="275" ry="145" stroke="#9f681a" stroke-width="1" opacity=".8" transform="rotate(18 500 354)"/>
+        <ellipse cx="500" cy="354" rx="210" ry="105" stroke="#f9b63a" stroke-width="1.7" opacity=".72" transform="rotate(-16 500 354)"/>
+        <ellipse cx="500" cy="354" rx="160" ry="74" stroke="#9c681d" stroke-width="1.2" stroke-dasharray="3 6" opacity=".8" transform="rotate(11 500 354)"/>
+        <ellipse cx="500" cy="354" rx="120" ry="48" stroke="#ffc34c" stroke-width="2.2" opacity=".8" transform="rotate(-18 500 354)"/>
+        <ellipse cx="500" cy="354" rx="90" ry="28" stroke="#ffb42d" stroke-width="1.5" opacity=".65" transform="rotate(22 500 354)"/>
+        <ellipse cx="500" cy="354" rx="450" ry="280" stroke="#ffb52f" stroke-width="1.1" stroke-dasharray="1 12" opacity=".6" transform="rotate(-8 500 354)"/>
+        <ellipse cx="500" cy="354" rx="300" ry="255" stroke="#a56b1a" stroke-width="1" opacity=".35" transform="rotate(62 500 354)"/>
+      </g>
+      <g fill="none" stroke="#ffbb43" stroke-width="4" stroke-linecap="round" filter="url(#softGlow)">
+        <path d="M170 435 C250 220 390 190 565 225 C710 252 820 370 780 455"/>
+        <path d="M290 480 C350 540 590 544 700 445"/>
+        <path d="M386 295 C455 232 575 245 625 303"/>
+      </g>
+      <g fill="#ffc44b">
+        <circle cx="185" cy="436" r="5"/><circle cx="287" cy="236" r="7"/><circle cx="705" cy="245" r="8"/><circle cx="811" cy="365" r="5"/><circle cx="695" cy="492" r="6"/><circle cx="324" cy="520" r="6"/><circle cx="510" cy="137" r="4"/><circle cx="867" cy="545" r="3"/>
+      </g>
+      <g>
+        <circle cx="268" cy="300" r="30" fill="url(#planetA)" stroke="#d4a45a" stroke-width="1.5"/>
+        <path d="M241 290 Q263 280 293 291 M240 304 Q268 295 296 308 M250 320 Q267 312 288 320" stroke="#dcae70" stroke-width="2" opacity=".32" fill="none"/>
+        <circle cx="732" cy="420" r="38" fill="url(#planetB)" stroke="#c49a61" stroke-width="1.2"/>
+        <ellipse cx="732" cy="420" rx="70" ry="17" transform="rotate(-25 732 420)" fill="none" stroke="#f5bd51" stroke-width="2.5" opacity=".9"/>
+        <ellipse cx="732" cy="420" rx="85" ry="21" transform="rotate(-25 732 420)" fill="none" stroke="#a87528" stroke-width="1" opacity=".65"/>
+        <path d="M700 410 Q727 398 759 413 M699 430 Q729 420 762 435" stroke="#e2c18b" stroke-width="2" opacity=".25" fill="none"/>
+        <circle cx="625" cy="540" r="25" fill="url(#planetA)" stroke="#bd9655"/>
+        <circle cx="404" cy="522" r="18" fill="url(#planetB)" stroke="#bd9655"/>
+        <circle cx="845" cy="300" r="11" fill="url(#planetA)" stroke="#e2b45c"/>
+        <circle cx="175" cy="565" r="9" fill="url(#planetB)" stroke="#a67b38"/>
+      </g>
+      <circle cx="500" cy="354" r="105" fill="#ffad19" opacity=".1" filter="url(#blurGlow)"/>
+      <circle cx="500" cy="354" r="74" fill="url(#sunCore)" filter="url(#blurGlow)" opacity=".8"/>
+      <circle cx="500" cy="354" r="38" fill="url(#sunCore)" />
+      <circle cx="500" cy="354" r="14" fill="#fff"/>
+      <path d="M500 275V433M420 354H580" stroke="#ffcc5d" stroke-width="1.2" opacity=".45" filter="url(#softGlow)"/>
+      <g transform="translate(500 665)">
+        <ellipse rx="230" ry="25" fill="#ff9c0b" opacity=".08" filter="url(#blurGlow)"/>
+        <ellipse rx="210" ry="28" fill="none" stroke="#e99112" stroke-width="2"/>
+        <ellipse rx="180" ry="17" fill="none" stroke="#ffd05d" stroke-width="2" opacity=".9"/>
+        <ellipse rx="135" ry="10" fill="none" stroke="#9d6414" stroke-width="1.5"/>
+        <path d="M-190 0 Q0 -33 190 0" fill="none" stroke="#ffc04b" stroke-width="3"/>
+      </g>
+    </svg>
+    <div class="city"></div><div class="scenefoot"></div>
+  </div>
+  <div class="chatdock">
+    <div class="messages" id="messages"></div>
+    <div class="greeting">Merhaba Çınar, ben Friday.<br>Size nasıl yardımcı olabilirim?</div>
+    <div class="quickactions">
+      <button class="btn" data-prompt="Ödevimde bana yardımcı ol; çözümü adım adım açıkla.">🎓 Ödev Yap</button>
+      <button class="btn" data-prompt="Bu konu için güvenilir kaynaklarla araştırma planı hazırla.">⌕ Araştırma Yap</button>
+      <button class="btn" id="fileBtn">▣ Dosya İşle</button>
+      <button class="btn" data-action="settings">⚙ PC Ayarları</button>
+      <button class="btn" id="phoneBtn">▯ Telefon Kontrol</button>
+      <button class="btn" data-prompt="Şu anda yapabildiğin işlemleri ve sınırlarını listele.">▦ Daha Fazla...</button>
+    </div>
+    <div class="voicebar"><button class="voicebtn" id="micBtn" title="Sesle komut">🎙</button><input id="chatInput" placeholder="Bir komut yazın veya sesli söyleyin..."><button class="sendbtn" id="sendBtn" title="Gönder">➤</button></div>
+    <div class="connection" id="statusLine">Yerel masaüstü modu • Groq bağlantısı kontrol ediliyor</div>
+  </div>
+</section>
+<aside class="side right">
+  <section class="panel weatherpanel"><h3 class="ptitle"><span class="picon">☼</span> HAVA DURUMU</h3><div class="weatherrow"><div class="weathericon">🌤</div><div><div class="temp">—°C</div><div class="weatherdesc">Hava servisi bağlanmadı</div></div></div><div class="weatherloc">⌖ ANKARA • Canlı veri bekleniyor</div></section>
+  <section class="panel calendarpanel"><h3 class="ptitle"><span class="picon">▦</span> TAKVİM</h3><div class="monthrow"><span id="month">—</span><span>‹　›</span></div><div class="calendar" id="calendar"></div></section>
+  <section class="panel notify"><h3 class="ptitle"><span class="picon">♧</span> BİLDİRİMLER <span style="margin-left:auto;color:var(--gold)" id="notifyCount">0</span></h3><div class="notifytext" id="notification">Bekleyen bildirim yok.</div></section>
+  <section class="panel mapcard"><h3 class="ptitle"><span class="picon">⌖</span> HARİTA</h3><div class="mapgraphic"><span class="mappin"></span><span class="maplabel">Ankara</span></div></section>
+  <section class="panel modules"><h3 class="ptitle"><span class="picon">⬡</span> AI MODÜLLERİ</h3>
+    <div class="module"><span>Groq AI</span><b class="wait" id="groqState">KONTROL</b></div>
+    <div class="module"><span>Ödev yardımı</span><b>HAZIR</b></div>
+    <div class="module"><span>PC kontrolleri</span><b>HAZIR</b></div>
+    <div class="module"><span>Sesli asistan</span><b>HAZIR</b></div>
+    <div class="module"><span>Model</span><b class="wait" id="model">—</b></div>
+  </section>
+</aside>
+</main>
+</div></div>
+<div class="toast" id="toast"></div>
 <script>
-const $=id=>document.getElementById(id);let history=[],timerSec=0,timerHandle=null,lastReply="";
-function toast(s){$("toast").textContent=s;$("toast").style.display="block";clearTimeout(toast.t);toast.t=setTimeout(()=>$("toast").style.display="none",4000)}
-async function api(path,data){let r=await fetch(path,{method:data?"POST":"GET",headers:{"Content-Type":"application/json"},body:data?JSON.stringify(data):undefined});let j={};try{j=await r.json()}catch(e){}if(!r.ok)throw Error(j.detail||("HTTP "+r.status));return j}
-function clock(){let d=new Date(),h=String(d.getHours()).padStart(2,"0"),m=String(d.getMinutes()).padStart(2,"0"),s=String(d.getSeconds()).padStart(2,"0");$("clock").textContent=h+":"+m;$("topTime").textContent=h+":"+m;$("seconds").textContent=s;$("dateText").textContent=d.toLocaleDateString("tr-TR",{weekday:"long",day:"2-digit",month:"long",year:"numeric"})}
-function calendar(){let d=new Date(),y=d.getFullYear(),m=d.getMonth(),first=(new Date(y,m,1).getDay()+6)%7,days=new Date(y,m+1,0).getDate();$("month").textContent=d.toLocaleDateString("tr-TR",{month:"long",year:"numeric"});let names=["Pzt","Sal","Çar","Per","Cum","Cmt","Paz"],s=names.map(x=>"<span>"+x+"</span>").join("");for(let i=0;i<first;i++)s+="<span></span>";for(let n=1;n<=days;n++)s+='<span class="'+(n===d.getDate()?"today":"")+'">'+n+"</span>";$("calendar").innerHTML=s}
-function bubble(role,text){let b=document.createElement("div");b.className="bubble "+(role==="user"?"user":"");let w=document.createElement("b");w.className="who";w.textContent=role==="user"?"SEN":"FRIDAY";b.appendChild(w);b.appendChild(document.createTextNode(text));$("messages").appendChild(b);$("messages").scrollTop=$("messages").scrollHeight}
-async function send(text){let v=(text===undefined?$("chatInput").value:text).trim();if(!v)return;$("chatInput").value="";bubble("user",v);history.push({role:"user",content:v});$("sendBtn").disabled=true;$("statusLine").textContent="FRIDAY düşünüyor...";try{let x=await api("/api/chat",{messages:history});lastReply=x.reply;history.push({role:"assistant",content:x.reply});bubble("assistant",x.reply);$("statusLine").textContent="YANIT HAZIR • "+x.model}catch(e){bubble("assistant","Bir sorun oluştu: "+e.message);toast(e.message);$("statusLine").textContent="Bağlantı kontrolü gerekiyor"}finally{$("sendBtn").disabled=false}}
+const $=id=>document.getElementById(id);
+let history=[],timerSec=0,timerHandle=null,lastReply="",noticeCount=0;
+function toast(s){$("toast").textContent=s;$("toast").style.display="block";clearTimeout(toast.t);toast.t=setTimeout(()=>$("toast").style.display="none",4200)}
+async function api(path,data){const r=await fetch(path,{method:data?"POST":"GET",headers:{"Content-Type":"application/json"},body:data?JSON.stringify(data):undefined});let j={};try{j=await r.json()}catch(e){}if(!r.ok)throw Error(j.detail||("HTTP "+r.status));return j}
+function clock(){const d=new Date(),h=String(d.getHours()).padStart(2,"0"),m=String(d.getMinutes()).padStart(2,"0"),s=String(d.getSeconds()).padStart(2,"0");$("clock").textContent=h+":"+m;$("topTime").childNodes[0].textContent=h+":"+m;$("seconds").textContent=s;$("dateText").textContent=d.toLocaleDateString("tr-TR",{day:"2-digit",month:"long",weekday:"long"});$("topDate").textContent=d.toLocaleDateString("tr-TR",{day:"2-digit",month:"2-digit",year:"numeric"})}
+function calendar(){const d=new Date(),y=d.getFullYear(),m=d.getMonth(),first=(new Date(y,m,1).getDay()+6)%7,days=new Date(y,m+1,0).getDate();$("month").textContent=d.toLocaleDateString("tr-TR",{month:"long",year:"numeric"});const names=["Pzt","Sal","Çar","Per","Cum","Cmt","Paz"];let html=names.map(x=>'<span class="dow">'+x+"</span>").join("");for(let i=0;i<first;i++)html+="<span></span>";for(let n=1;n<=days;n++)html+='<span class="'+(n===d.getDate()?"today":"")+'">'+n+"</span>";$("calendar").innerHTML=html}
+function bubble(role,text){const b=document.createElement("div");b.className="bubble "+(role==="user"?"user":"");const w=document.createElement("b");w.className="who";w.textContent=role==="user"?"SEN":"FRIDAY";b.appendChild(w);b.appendChild(document.createTextNode(text));$("messages").appendChild(b);$("messages").scrollTop=$("messages").scrollHeight}
+async function send(text){const v=(text===undefined?$("chatInput").value:text).trim();if(!v)return;$("chatInput").value="";bubble("user",v);history.push({role:"user",content:v});$("sendBtn").disabled=true;$("statusLine").textContent="FRIDAY düşünüyor...";try{const x=await api("/api/chat",{messages:history});lastReply=x.reply;history.push({role:"assistant",content:x.reply});bubble("assistant",x.reply);$("statusLine").textContent="YANIT HAZIR • "+x.model;if(history.length>20)history=history.slice(-20)}catch(e){bubble("assistant","Bir sorun oluştu: "+e.message);toast(e.message);$("statusLine").textContent="Bağlantı kontrolü gerekiyor"}finally{$("sendBtn").disabled=false}}
 $("sendBtn").onclick=()=>send();$("chatInput").onkeydown=e=>{if(e.key==="Enter")send()};document.querySelectorAll("[data-prompt]").forEach(b=>b.onclick=()=>send(b.dataset.prompt));
-async function refresh(){try{let s=await api("/api/status");$("cpu").textContent=Math.round(s.cpu)+"%";$("ram").textContent=Math.round(s.ram)+"%";$("ramBar").style.width=s.ram+"%";$("disk").textContent=Math.round(s.disk)+"%";$("diskBar").style.width=s.disk+"%";$("pcName").textContent=s.hostname;$("groqState").textContent=s.groq_configured?"BAĞLI":"ANAHTAR YOK";$("groqState").className=s.groq_configured?"ok":"";$("pcState").textContent=s.pc_control_available?"HAZIR":"SINIRLI";$("model").textContent="Model: "+s.groq_model;if(!s.groq_configured)$("statusLine").textContent="Groq API anahtarını FRIDAY.exe yanındaki .env dosyasına ekle."}catch(e){$("statusLine").textContent="Yerel servis yanıt vermiyor."}}
-document.querySelectorAll("[data-action]").forEach(b=>b.onclick=async()=>{let a=b.dataset.action,confirm=false;if(a==="shutdown"||a==="restart"){confirm=window.confirm("Bu işlem bilgisayarı kapatacak veya yeniden başlatacak. Emin misin?");if(!confirm)return}try{let r=await api("/api/control",{action:a,confirm:confirm});toast(r.message)}catch(e){toast(e.message)}});
-$("notes").value=localStorage.getItem("friday_notes")||"";$("notes").oninput=()=>{localStorage.setItem("friday_notes",$("notes").value);$("noteStatus").textContent="Kaydedildi."};
-function showTimer(){let h=Math.floor(timerSec/3600),m=Math.floor(timerSec%3600/60),s=timerSec%60;$("timer").textContent=[h,m,s].map(n=>String(n).padStart(2,"0")).join(":")}
-document.querySelectorAll("[data-min]").forEach(b=>b.onclick=()=>{timerSec=Number(b.dataset.min)*60;showTimer()});$("timerStart").onclick=()=>{if(timerHandle){clearInterval(timerHandle);timerHandle=null;$("timerStart").textContent="▶ DEVAM ET";return}if(timerSec<=0){toast("Önce süre seç.");return}$("timerStart").textContent="Ⅱ DURAKLAT";timerHandle=setInterval(()=>{timerSec--;showTimer();if(timerSec<=0){clearInterval(timerHandle);timerHandle=null;$("timerStart").textContent="▶ BAŞLAT";$("notification").textContent="Zamanlayıcı tamamlandı!";toast("Zamanlayıcı tamamlandı.")}},1000)};
-$("micBtn").onclick=()=>{let SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){toast("Bu WebView ses tanımayı desteklemiyor.");return}let rec=new SR();rec.lang="tr-TR";rec.onresult=e=>send(e.results[0][0].transcript);rec.onerror=e=>toast("Ses tanıma: "+e.error);rec.start();toast("Dinliyorum...")};
-$("speakBtn").onclick=()=>{if(!lastReply){toast("Önce FRIDAY ile konuş.");return}if(window.speechSynthesis){speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(lastReply))}};
+async function refresh(){try{const s=await api("/api/status");const cpu=Math.round(s.cpu),ram=Math.round(s.ram),disk=Math.round(s.disk);$("cpu").innerHTML=cpu+"%<small>CPU</small>";$("ram").textContent=ram+"%";$("ramBar").style.width=ram+"%";$("disk").textContent=disk+"%";$("diskBar").style.width=disk+"%";$("pcName").textContent=s.hostname;$("groqState").textContent=s.groq_configured?"BAĞLI":"ANAHTAR YOK";$("groqState").className=s.groq_configured?"":"wait";$("model").textContent=s.groq_model;$("taskSub").textContent=s.groq_configured?"Groq bağlantısı hazır • "+s.groq_model:"Groq API anahtarını FRIDAY klasöründeki .env dosyasına ekle";if(!s.groq_configured)$("statusLine").textContent="Groq API anahtarı gerekli • .env dosyasını düzenle"}catch(e){$("statusLine").textContent="Yerel servis bağlantısı kurulamadı"}}
+async function control(action,confirmNeeded){let confirm=false;if(confirmNeeded){confirm=window.confirm("Bu işlem Windows oturumunu veya bilgisayarını etkileyecek. Devam edilsin mi?");if(!confirm)return}try{const r=await api("/api/control",{action:action,confirm:confirm});toast(r.message);if(action==="shutdown"||action==="restart"||action==="sleep"){$("notification").textContent=r.message;noticeCount++}}catch(e){toast(e.message)}}
+document.querySelectorAll("[data-action]").forEach(b=>b.onclick=()=>control(b.dataset.action,b.dataset.confirm==="true"));
+$("fileBtn").onclick=()=>toast("Dosya yükleme/analiz modülü henüz bu sürümde etkin değil.");
+$("phoneBtn").onclick=()=>toast("Telefonla uzaktan bağlantı için güvenli eşleştirme servisi henüz kurulmadı.");
+$("notes").value=localStorage.getItem("friday_notes")||"";$("notes").oninput=()=>{localStorage.setItem("friday_notes",$("notes").value);$("noteStatus").textContent="Kaydedildi • Bu cihazda saklanır."};
+function showTimer(){const h=Math.floor(timerSec/3600),m=Math.floor(timerSec%3600/60),s=timerSec%60;$("timer").textContent=[h,m,s].map(n=>String(n).padStart(2,"0")).join(":")}
+document.querySelectorAll("[data-min]").forEach(b=>b.onclick=()=>{timerSec=Number(b.dataset.min)*60;showTimer()});
+$("timerStart").onclick=()=>{if(timerHandle){clearInterval(timerHandle);timerHandle=null;$("timerStart").textContent="▶ DEVAM ET";return}if(timerSec<=0){toast("Önce süre seç.");return}$("timerStart").textContent="Ⅱ DURAKLAT";timerHandle=setInterval(()=>{timerSec--;showTimer();if(timerSec<=0){clearInterval(timerHandle);timerHandle=null;$("timerStart").textContent="▶ BAŞLAT";$("notification").textContent="Zamanlayıcı tamamlandı!";noticeCount++;$("notifyCount").textContent=String(noticeCount);$("taskTitle").textContent="Zamanlayıcı Tamamlandı!";$("taskSub").textContent="Seçtiğin süre doldu.";toast("Zamanlayıcı tamamlandı.")}},1000)};
+$("micBtn").onclick=()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){toast("Bu sistemde ses tanıma desteklenmiyor.");return}const rec=new SR();rec.lang="tr-TR";rec.onresult=e=>send(e.results[0][0].transcript);rec.onerror=e=>toast("Ses tanıma: "+e.error);rec.start();toast("Dinliyorum...")};
 clock();calendar();setInterval(clock,1000);setInterval(refresh,10000);refresh();
-</script></body></html>
+</script>
+</body></html>
